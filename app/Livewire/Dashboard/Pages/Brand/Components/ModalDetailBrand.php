@@ -32,6 +32,10 @@ class ModalDetailBrand extends Component
     {
         $this->brandId = $brandId;
         $this->brandSelected = Brand::find($brandId);
+        if(!$this->brandSelected) {
+            Flux::toast(variant: 'error', text: 'Item Tidak Ditemukan');
+            return;
+        }
         $this->name = $this->brandSelected->name;
 
     }
@@ -47,13 +51,13 @@ class ModalDetailBrand extends Component
             );
 
             Flux::modal('modal-detail-brand')->close();
-
-            $brandsList = Brand::all();
+            Flux::toast(variant: 'success', text: 'Brand Berhasil Diubah');
             $this->reset();
-            $this->dispatch('update-brands', brands: $brandsList);
+            $this->dispatch('trigger-updated-brands');
 
         } catch (\Throwable $th) {
             throw $th;
+            Flux::toast(variant: 'error', text: 'Terjadi Kesalahan');
         }
     }
     public function render()

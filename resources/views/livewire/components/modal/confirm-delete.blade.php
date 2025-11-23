@@ -1,10 +1,10 @@
 <flux:modal name="confirm-delete" class="w-10/12 md:w-md">
     <div class="space-y-6">
         <div>
-            <flux:heading size="lg">Hapus Item Ini?</flux:heading>
+            <flux:heading size="lg">Hapus <span class="capitalize">{{ $nameItem }}</span> Ini?</flux:heading>
 
             <flux:text class="mt-2">
-                <p>Tolong Konfirmasi Kembali Bahwa anda benar benar ingin menghapus item ini</p>
+                <p>Tolong Konfirmasi Kembali Bahwa anda benar benar ingin menghapus <span class="capitalize">{{ $nameItem }}</span> ini</p>
             </flux:text>
         </div>
         <div class="flex gap-2">

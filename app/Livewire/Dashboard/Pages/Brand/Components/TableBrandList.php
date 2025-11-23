@@ -38,29 +38,27 @@ class TableBrandList extends Component
         Flux::modal('confirm-delete')->show();
     }
 
-    #[On('delete-confirm')]
+    #[On('delete-confirm-brand')]
     public function delete($idSelected)
     {
         if(!$idSelected) {
-            Flux::toast('Item Berhasil Dihapus', 'success');
+            Flux::toast(variant: 'error', text: 'Item Tidak Ditemukan');
             return;
         }
-
         $brand = Brand::find($idSelected);
         $brand->delete();
 
         Flux::modal('confirm-delete')->close();
         Flux::toast(variant: 'success', text: 'Item Berhasil Dihapus');
-        $this->loadBrands();
-        $brandsList = Brand::all();
         $this->reset();
-        $this->dispatch('update-brands', brands: $brandsList);
+        $this->dispatch('trigger-updated-brands');
     }
 
-    #[Computed()]
+    #[On('trigger-updated-brands')]
     public function loadBrands()
     {
-        $this->brands = Brand::all();
+        $this->brands = Brand::orderBy('created_at', 'desc')->get();
+        $this->dispatch('update-brands', brands: $this->brands);
     }
 
     public function render()

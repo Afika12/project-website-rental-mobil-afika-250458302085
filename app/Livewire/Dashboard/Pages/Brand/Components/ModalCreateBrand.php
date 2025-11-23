@@ -32,13 +32,14 @@ class ModalCreateBrand extends Component
             ]);
 
             Flux::modal('modal-create-brand')->close();
+            Flux::toast(variant: 'success', text: 'Brand Berhasil Ditambahkan');
 
-            $brandsList = Brand::all();
             $this->reset();
-            $this->dispatch('update-brands', brands: $brandsList);
+            $this->dispatch('trigger-updated-brands');
 
         } catch (\Throwable $th) {
             throw $th;
+            Flux::toast(variant: 'error', text: 'Terjadi Kesalahan');
         }
     }
     public function render()

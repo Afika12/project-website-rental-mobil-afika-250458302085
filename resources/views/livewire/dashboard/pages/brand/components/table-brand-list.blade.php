@@ -1,9 +1,9 @@
  <div x-data="tableData(@js($brands))" x-init="xInit()" class="relative rounded-lg overflow-hidden flex flex-col gap-4">
      <div class="flex flex-col md:flex-row justify-between gap-4">
-         <flux:input x-model="search" type="text" placeholder="Cari Title Artikel...." icon="magnifying-glass"
+         <flux:input x-model="search" type="text" placeholder="Cari Nama Brand...." icon="magnifying-glass"
              class="w-full min-w-50 md:max-w-70 focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-0" />
          <flux:button icon="plus-circle" size="sm" type="outline" variant="primary" class=""
-             wire:click="createBrand" >
+             wire:click="createBrand">
              Tambah Brand
          </flux:button>
      </div>
@@ -38,7 +38,7 @@
                              </td>
                              <td class="px-4 py-2 bg-white dark:bg-neutral-800 flex gap-2">
                                  <flux:dropdown>
-                                     <flux:button icon:trailing="ellipsis-vertical"></flux:button>
+                                     <flux:button size="sm" icon:trailing="ellipsis-vertical"></flux:button>
                                      <flux:menu>
                                          <flux:menu.item icon="eye" @click="$wire.showDetail(item.id)">Detail
                                          </flux:menu.item>
@@ -102,7 +102,7 @@
                  if (this.search.trim() !== '') {
                      const keyword = this.search.toLowerCase();
                      filtered = filtered.filter(row =>
-                         String(row.title).toLowerCase().includes(keyword)
+                         String(row.name).toLowerCase().includes(keyword)
                      );
                  }
 
@@ -153,23 +153,7 @@
              prevPage() {
                  if (this.currentPage > 1) this.currentPage--;
              },
-
-             viewDetail(id, status) {
-                 //  const url = `'/brand/'${id}?status=${encodeURIComponent(status)}`;
-                 //  window.location.href = url;
-             }
          };
      }
 
-     function showInHome(slug) {
-         Livewire.navigate(`/artikel/${slug}`, {
-             replace: true
-         });
-     }
-
-     function showArtikel(slug) {
-         Livewire.navigate(`/dashboard/management/article/${slug}`, {
-             replace: true
-         });
-     }
  </script>
