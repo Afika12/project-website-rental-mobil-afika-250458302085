@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('booking_id')->constrained('bookings');
+            $table->foreignId('booking_id')->constrained('bookings')->onDelete('cascade');
             $table->integer('amount');
             $table->enum('status', ['pending', 'waiting review', 'success', 'rejected']);
             $table->string('transaction_id', 120);

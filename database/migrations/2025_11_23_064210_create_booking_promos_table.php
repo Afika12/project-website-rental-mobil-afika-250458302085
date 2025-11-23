@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('booking_promos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('booking_id')->constrained('bookings');
-            $table->foreignId('promo_id')->constrained('promo_codes');
+            $table->foreignId('booking_id')->constrained('bookings')->onDelete('cascade');
+            $table->foreignId('promo_id')->constrained('promo_codes')->onDelete('cascade');
             $table->integer('discount_amount');
             $table->timestamp('created_at')->nullable();
         });
