@@ -11,23 +11,34 @@
                 <x-app-logo />
             </a>
 
-            <flux:navlist variant="outline">
+            <flux:navlist variant="ou   tline">
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 
+            <flux:navlist variant="outline">
+                <flux:navlist.group :heading="__('Management')" class="grid" >
+                    <flux:navlist.group :heading="__('Brand')" class="grid" expandable >
+                        <flux:navlist.item icon="home" :href="route('dashboard.brand.index')" :current="request()->routeIs('dashboard.brand.index')" wire:navigate>{{ __('List') }}</flux:navlist.item>
+                    </flux:navlist.group>
+                    <flux:navlist.group :heading="__('Mobil')" class="grid" expandable >
+                        <flux:navlist.item icon="home" :href="route('dashboard.car.index')" :current="request()->routeIs('dashboard.car.index')" wire:navigate>{{ __('List') }}</flux:navlist.item>
+                    </flux:navlist.group>
+                    <flux:navlist.group :heading="__('Pengguna')" class="grid" expandable >
+                        <flux:navlist.item icon="home" :href="route('dashboard.user.index')" :current="request()->routeIs('dashboard.user.index')" wire:navigate>{{ __('List') }}</flux:navlist.item>
+                    </flux:navlist.group>
+                    <flux:navlist.group :heading="__('Promo')" class="grid" expandable >
+                        <flux:navlist.item icon="home" :href="route('dashboard.promo.index')" :current="request()->routeIs('dashboard.promo.index')" wire:navigate>{{ __('List') }}</flux:navlist.item>
+                    </flux:navlist.group>
+                    <flux:navlist.group :heading="__('Booking')" class="grid" expandable >
+                        <flux:navlist.item icon="home" :href="route('dashboard.booking.index')" :current="request()->routeIs('dashboard.booking.index')" wire:navigate>{{ __('List') }}</flux:navlist.item>
+                    </flux:navlist.group>
+                </flux:navlist.group>
+            </flux:navlist>
+
             <flux:spacer />
 
-            <flux:navlist variant="outline">
-                <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                {{ __('Repository') }}
-                </flux:navlist.item>
-
-                <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                {{ __('Documentation') }}
-                </flux:navlist.item>
-            </flux:navlist>
 
             <!-- Desktop User Menu -->
             <flux:dropdown class="hidden lg:block" position="bottom" align="start">

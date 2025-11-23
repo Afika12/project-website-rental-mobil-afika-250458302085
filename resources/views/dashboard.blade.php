@@ -1,48 +1,65 @@
 <x-layouts.app :title="__('Dashboard')">
-    <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
-        {{-- <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
+    <div class="flex flex-col">
+
+        <div class="h-fit w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <flux:card class="overflow-hidden min-w-[12rem]">
+                <flux:text>Total User</flux:text>
+
+                <flux:heading size="xl" class="mt-2 tabular-nums">$12,345</flux:heading>
+
+                <flux:chart class="-mx-8 -mb-8 h-[3rem]" :value="[10, 12, 11, 13, 15, 14, 16, 18, 17, 19, 21, 20]">
+                    <flux:chart.svg gutter="0">
+                        <flux:chart.line class="text-sky-200 dark:text-sky-400" />
+                        <flux:chart.area class="text-sky-100 dark:text-sky-400/30" />
+                    </flux:chart.svg>
+                </flux:chart>
+            </flux:card>
+            <flux:card class="overflow-hidden min-w-[12rem]">
+                <flux:text>Totol Booking </flux:text>
+
+                <flux:heading size="xl" class="mt-2 tabular-nums">$12,345</flux:heading>
+
+                <flux:chart class="-mx-8 -mb-8 h-[3rem]" :value="[10, 12, 11, 13, 15, 14, 16, 18, 17, 19, 21, 20]">
+                    <flux:chart.svg gutter="0">
+                        <flux:chart.line class="text-sky-200 dark:text-sky-400" />
+                        <flux:chart.area class="text-sky-100 dark:text-sky-400/30" />
+                    </flux:chart.svg>
+                </flux:chart>
+            </flux:card>
+            <flux:card class="overflow-hidden min-w-[12rem]">
+                <flux:text>Total Promo Aktif    </flux:text>
+
+                <flux:heading size="xl" class="mt-2 tabular-nums">$12,345</flux:heading>
+
+                <flux:chart class="-mx-8 -mb-8 h-[3rem]" :value="[10, 12, 11, 13, 15, 14, 16, 18, 17, 19, 21, 20]">
+                    <flux:chart.svg gutter="0">
+                        <flux:chart.line class="text-sky-200 dark:text-sky-400" />
+                        <flux:chart.area class="text-sky-100 dark:text-sky-400/30" />
+                    </flux:chart.svg>
+                </flux:chart>
+            </flux:card>
         </div>
-        <div class="relative h-full flex-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-        </div> --}}
 
-        <flux:card class="space-y-6">
-            <div>
-                <flux:heading size="lg">Log in to your account</flux:heading>
-                <flux:text class="mt-2">Welcome back!</flux:text>
-            </div>
+        <flux:chart wire:model="data" class="aspect-3/1">
+            <flux:chart.svg>
+                <flux:chart.line field="stock" class="text-blue-500 dark:text-blue-400" curve="none" />
+                <flux:chart.area field="stock" class="text-blue-200/50 dark:text-blue-400/30" curve="none" />
 
-            <div class="space-y-6">
-                <flux:input label="Email" type="email" placeholder="Your email address" />
+                <flux:chart.axis axis="y" position="right" tick-prefix="$"
+                    :format="[
+                        'notation' => 'compact',
+                        'compactDisplay' => 'short',
+                        'maximumFractionDigits' => 1,
+                    ]">
+                    <flux:chart.axis.grid />
+                    <flux:chart.axis.tick />
+                </flux:chart.axis>
 
-                <flux:field>
-                    <div class="mb-3 flex justify-between">
-                        <flux:label>Password</flux:label>
-
-                        <flux:link href="#" variant="subtle" class="text-sm">Forgot password?</flux:link>
-                    </div>
-
-                    <flux:input type="password" placeholder="Your password" />
-
-                    <flux:error name="password" />
-                </flux:field>
-            </div>
-
-            <div class="space-y-2">
-                <flux:button variant="primary" class="w-full">Log in</flux:button>
-
-                <flux:button variant="ghost" class="w-full">Sign up for a new account</flux:button>
-            </div>
-        </flux:card>
-        <flux:editor />
+                <flux:chart.axis axis="x" field="date">
+                    <flux:chart.axis.tick />
+                    <flux:chart.axis.line />
+                </flux:chart.axis>
+            </flux:chart.svg>
+        </flux:chart>
     </div>
 </x-layouts.app>
