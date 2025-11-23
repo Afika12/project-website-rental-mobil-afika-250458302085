@@ -28,7 +28,6 @@ class TableBrandList extends Component
 
     public function createBrand()
     {
-        // dd('createBrand');
         Flux::modal('modal-create-brand')->show();
     }
 
@@ -42,11 +41,17 @@ class TableBrandList extends Component
     #[On('delete-confirm')]
     public function delete($idSelected)
     {
+        if(!$idSelected) {
+            Flux::toast('Item Berhasil Dihapus', 'success');
+            return;
+        }
+
         $brand = Brand::find($idSelected);
         $brand->delete();
-        $this->loadBrands();
-        Flux::modal('confirm-delete')->close();
 
+        Flux::modal('confirm-delete')->close();
+        Flux::toast(variant: 'success', text: 'Item Berhasil Dihapus');
+        $this->loadBrands();
         $brandsList = Brand::all();
         $this->reset();
         $this->dispatch('update-brands', brands: $brandsList);

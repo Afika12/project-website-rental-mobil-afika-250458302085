@@ -136,6 +136,12 @@
             </flux:dropdown>
         </flux:header>
 
+
+        {{-- Start Toast --}}
+
+        <flux:toast position="top end" />
+        {{-- End Toast --}}
+
         {{ $slot }}
 
         @fluxScripts
