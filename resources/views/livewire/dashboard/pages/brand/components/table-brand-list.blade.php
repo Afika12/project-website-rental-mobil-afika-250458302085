@@ -1,4 +1,12 @@
  <div x-data="tableData(@js($brands))" x-init="xInit()" class="relative rounded-lg overflow-hidden flex flex-col gap-4">
+     <div class="flex flex-col md:flex-row justify-between gap-4">
+         <flux:input x-model="search" type="text" placeholder="Cari Title Artikel...." icon="magnifying-glass"
+             class="w-full min-w-50 md:max-w-70 focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-0" />
+         <flux:button icon="plus-circle" size="sm" type="outline" variant="primary" class=""
+             wire:click="createBrand" >
+             Tambah Brand
+         </flux:button>
+     </div>
      <div
          class="overflow-x-auto rounded-lg overflow-hidden  border border-neutral-200 dark:border-neutral-700 bg-neutral-900/50">
          <table class="min-w-full text-sm text-left rounded-lg overflow-hidden">
@@ -44,9 +52,8 @@
                  </template>
                  <template x-if="paginated.length === 0">
                      <tr class="bg-white dark:bg-neutral-900 border-neutral-200 dark:border-white/10">
-                         <td colspan="7"
-                             class="text-center bg-accent/5 text-neutral-500 dark:text-white/80 py-10">
-                             Data Artikel tidak ditemukan
+                         <td colspan="7" class="text-center bg-accent/5 text-neutral-500 dark:text-white/80 py-10">
+                             Data tidak ditemukan
                          </td>
                      </tr>
                  </template>
@@ -148,8 +155,8 @@
              },
 
              viewDetail(id, status) {
-                //  const url = `'/brand/'${id}?status=${encodeURIComponent(status)}`;
-                //  window.location.href = url;
+                 //  const url = `'/brand/'${id}?status=${encodeURIComponent(status)}`;
+                 //  window.location.href = url;
              }
          };
      }

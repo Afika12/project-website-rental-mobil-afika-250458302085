@@ -8,7 +8,6 @@
                 <flux:breadcrumbs.item separator="slash">Post</flux:breadcrumbs.item>
             </flux:breadcrumbs>
         </div>
-        <flux:button size="sm" variant="primary" icon="plus" wire:click="createBrand">Tambah Brand</flux:button>
     </div>
 
     <livewire:dashboard.pages.brand.components.table-brand-list />

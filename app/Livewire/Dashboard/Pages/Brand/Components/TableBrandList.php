@@ -26,6 +26,12 @@ class TableBrandList extends Component
         Flux::modal('modal-detail-brand')->show();
     }
 
+    public function createBrand()
+    {
+        // dd('createBrand');
+        Flux::modal('modal-create-brand')->show();
+    }
+
 
     public function confirmDelete($brandId)
     {
@@ -40,7 +46,6 @@ class TableBrandList extends Component
         $brand->delete();
         $this->loadBrands();
         Flux::modal('confirm-delete')->close();
-
 
         $brandsList = Brand::all();
         $this->reset();
