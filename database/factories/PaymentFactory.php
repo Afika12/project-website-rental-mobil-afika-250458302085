@@ -21,7 +21,7 @@ class PaymentFactory extends Factory
         return [
             'booking_id' => $booking->id,
             'amount' => $booking->total_price,
-            'status' => fake()->randomElement(['pending', 'waiting review', 'success', 'rejected']),
+            'status' => fake()->randomElement(['PENDING', 'WAITING_REVIEW', 'SUCCESS', 'REJECTED']),
             'transaction_id' => fake()->uuid(),
         ];
     }

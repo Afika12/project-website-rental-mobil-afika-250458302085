@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Booking;
 use App\Models\Car;
+use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -31,5 +33,25 @@ class BookingFactory extends Factory
             'end_date' => $endDate,
             'total_price' => $totalPrice,
         ];
+    }
+
+    /**
+     * Configure the model factory.
+     */
+    public function configure(): static
+    {
+
+        return $this->afterCreating(function (Booking $booking) {
+            $initials = collect(explode(' ', config('app.name')))
+                ->map(fn($word) => strtoupper($word[0] ?? ''))
+                ->join('');
+
+            Payment::factory()->create([
+                'booking_id' => $booking->id,
+                'amount' => $booking->total_price,
+                'status' => fake()->randomElement(['PENDING', 'WAITING_REVIEW', 'SUCCESS', 'REJECTED']),
+                'transaction_id' => $initials . '_' . strtoupper(fake()->bothify('??##??##')),
+            ]);
+        });
     }
 }

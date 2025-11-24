@@ -6,6 +6,9 @@ use App\Livewire\Dashboard\Pages\Review\Index as IndexReview;
 use App\Livewire\Dashboard\Pages\Booking\Index as IndexBooking;
 use App\Livewire\Dashboard\Pages\Promo\Index as IndexPromo;
 use App\Livewire\Dashboard\Pages\User\Index as IndexUser;
+use App\Livewire\General\Pages\CarDetail\Index as CarDetailIndex;
+use App\Livewire\General\Pages\CarList\Index as CarListIndex;
+use App\Livewire\General\Pages\Home\Index;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
@@ -13,13 +16,17 @@ use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', Index::class)->name('home');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
+
+
+Route::prefix('car')->name('car.')->group(function () {
+    Route::get('/', CarListIndex::class)->name('list');
+    Route::get('{slug}', CarDetailIndex::class)->name('detail');
+});
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

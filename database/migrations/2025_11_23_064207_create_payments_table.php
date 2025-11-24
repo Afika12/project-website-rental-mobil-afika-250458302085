@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('booking_id')->constrained('bookings')->onDelete('cascade');
             $table->integer('amount');
-            $table->enum('status', ['pending', 'waiting review', 'success', 'rejected']);
+            $table->enum('status', ['PENDING', 'WAITING_REVIEW', 'ACCEPTED', 'FINISHED', 'REJECTED'])->default('PENDING');
             $table->string('transaction_id', 120);
             $table->timestamps();
         });

@@ -92,7 +92,6 @@
                  }) => {
                      this.rows = brands;
                      this.currentPage = 1;
-                     console.log(this.rows);
                  });
              },
 

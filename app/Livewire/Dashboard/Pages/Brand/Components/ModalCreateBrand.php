@@ -14,7 +14,7 @@ class ModalCreateBrand extends Component
         'name' => 'required',
     ];
 
-    protected $message = [
+    protected $messages = [
         'name.required' => 'Name is required',
     ];
 

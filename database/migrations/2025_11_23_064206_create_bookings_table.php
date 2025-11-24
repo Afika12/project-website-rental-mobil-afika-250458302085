@@ -18,6 +18,7 @@ return new class extends Migration
             $table->date('start_date');
             $table->date('end_date');
             $table->integer('total_price');
+            $table->text('message')->nullable();
             $table->timestamps();
         });
     }

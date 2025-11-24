@@ -2,5 +2,5 @@
     <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
 </div>
 <div class="ms-1 grid flex-1 text-start text-sm">
-    <span class="mb-0.5 line-clamp-2 leading-tight font-semibold">Nusantara Mobil Rent App</span>
+    <span class="mb-0.5 line-clamp-2 leading-tight font-semibold">{{ str_replace('_', ' ', ucwords(str_replace('_', ' ', config('app.name')))) }}</span>
 </div>
