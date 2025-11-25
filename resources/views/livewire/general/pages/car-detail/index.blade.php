@@ -85,7 +85,6 @@
                             </div>
                         </flux:card>
 
-
                     </div>
                     <div class="flex flex-col gap-2 border border-accent rounded-lg p-2 md:p-3 bg-accent/10">
                         <h2 class="text-md md:text-xl lg:text-2xl font-semibold">Rp
@@ -107,7 +106,12 @@
 
                     <flux:tab.panel name="description">
                         <flux:card>
-                             {!! $this->car->description ?? '' !!}
+                            {{-- {!! $this->car->description ?? '' !!} --}}
+
+                            <article id="content-editor"
+                                class="prose prose-custom editor-content lg:prose-xl  w-full h-fit py-5">
+                                {!! $this->car->description !!}
+                            </article>
                         </flux:card>
                     </flux:tab.panel>
                     <flux:tab.panel name="review">

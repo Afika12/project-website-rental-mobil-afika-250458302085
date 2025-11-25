@@ -28,7 +28,6 @@ class User extends Authenticatable
         'photo',
         'phone',
         'role',
-        'address',
     ];
 
     /**
@@ -80,5 +79,17 @@ class User extends Authenticatable
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function isVerified(): bool
+    {
+        if(isset($this->photo) && isset($this->phone) && $this->documents){
+            if(isset($this->documents->ktp) && isset($this->documents->sim) && isset($this->documents->address)){
+                return true;
+            } else {
+                return false;
+            }
+        }
+        return false;
     }
 }

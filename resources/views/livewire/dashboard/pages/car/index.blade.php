@@ -21,7 +21,7 @@
                 </flux:button>
             </div>
             <div
-                class="overflow-x-auto rounded-lg overflow-hidden  border border-neutral-200 dark:border-neutral-700 bg-neutral-900/50">
+                class="overflow-x-auto rounded-lg overflow-hidden  border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900/50">
                 <flux:table variant="segmented" :paginate="$this->cars"
                     container:class="min-w-full text-sm text-left rounded-lg! overflow-hidden py-2 px-5!">
                     <flux:table.columns>

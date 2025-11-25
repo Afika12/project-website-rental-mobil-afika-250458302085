@@ -41,7 +41,7 @@ class DetailCar extends Component
             'seats' => 'required|integer|min:1',
             'transmission' => 'required|string|max:20',
             'description' => 'nullable|string',
-            'attachments' => 'required|array|min:1',
+            'attachments' => 'array',
             'attachments.*' => 'image|max:2048',
         ];
     }
@@ -55,7 +55,7 @@ class DetailCar extends Component
         'price_per_day.required' => 'Harga sewa per hari wajib diisi.',
         'seats.required' => 'Jumlah kursi wajib diisi.',
         'transmission.required' => 'Jenis transmisi wajib diisi.',
-        'attachments.required' => 'Foto mobil wajib diunggah.',
+        // 'attachments.required' => 'Foto mobil wajib diunggah.',
         'attachments.array' => 'Format lampiran tidak valid.',
         'attachments.min' => 'Unggah minimal :min foto mobil.',
         'attachments.*.image' => 'File yang diunggah harus berupa gambar.',

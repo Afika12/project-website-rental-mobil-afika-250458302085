@@ -17,7 +17,7 @@
         <flux:separator />
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4  ">
             <div class="">
-                <flux:file-upload wire:model="attachments" multiple label="Foto Mobil">
+                <flux:file-upload wire:model.live.debounce="attachments" multiple label="Foto Mobil">
                     <flux:file-upload.dropzone heading="Drop files here or click to browse"
                         text="JPG, PNG, GIF up to 2MB" />
                 </flux:file-upload>
@@ -45,11 +45,11 @@
 
                 <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                     {{-- Name --}}
-                        <flux:input label="Name" id="name" wire:model="name" />
+                        <flux:input label="Name" id="name" wire:model.live.debounce="name" />
                     {{-- Brand --}}
                     <flux:field>
                         <flux:label for="brand_id">Merek</flux:label>
-                        <flux:select id="brand_id" variant="listbox" wire:model="brand_id"
+                        <flux:select id="brand_id" variant="listbox" wire:model.live.debounce="brand_id"
                             placeholder="Pilih Merek...">
                             @foreach ($this->brands as $brand)
                                 <flux:select.option value="{{ $brand->id }}">{{ $brand->name }}
@@ -60,32 +60,32 @@
 
                     {{-- Model --}}
                     <flux:field>
-                        <flux:input label="Model" id="model" wire:model="model" />
+                        <flux:input label="Model" id="model" wire:model.live.debounce="model" />
                     </flux:field>
 
                     {{-- Year --}}
                     <flux:field>
-                        <flux:input label="Tahun" id="year" wire:model="year" type="number" />
+                        <flux:input label="Tahun" id="year" wire:model.live.debounce="year" type="number" />
                     </flux:field>
 
                     {{-- Price per Day --}}
                     <flux:field>
-                        <flux:input label="Harga Sewa per Hari" id="price_per_day" wire:model="price_per_day" type="number" />
+                        <flux:input label="Harga Sewa per Hari" id="price_per_day" wire:model.live.debounce="price_per_day" type="number" />
                     </flux:field>
 
                     {{-- Seats --}}
                     <flux:field>
-                        <flux:input label="Jumlah Kursi" id="seats" wire:model="seats" type="number" />
+                        <flux:input label="Jumlah Kursi" id="seats" wire:model.live.debounce="seats" type="number" />
                     </flux:field>
 
                     {{-- Transmission --}}
                     <flux:field>
-                        <flux:input label="Transmisi" id="transmission" wire:model="transmission" />
+                        <flux:input label="Transmisi" id="transmission" wire:model.live.debounce="transmission" />
                     </flux:field>
 
                     {{-- Description --}}
                     <flux:field class="md:col-span-2">
-                        <flux:editor id="description" wire:model="description" />
+                        <flux:editor id="description" wire:model.live.debounce="description" />
                     </flux:field>
                 </div>
             </div>

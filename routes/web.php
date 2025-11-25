@@ -1,11 +1,14 @@
 <?php
 
+use App\Livewire\Dashboard\Index as DashboardIndex;
 use App\Livewire\Dashboard\Pages\Brand\Index as IndexBrand;
 use App\Livewire\Dashboard\Pages\Car\Index as IndexCar;
 use App\Livewire\Dashboard\Pages\Review\Index as IndexReview;
 use App\Livewire\Dashboard\Pages\Booking\Index as IndexBooking;
 use App\Livewire\Dashboard\Pages\Car\CreateCar;
 use App\Livewire\Dashboard\Pages\Car\DetailCar;
+use App\Livewire\Dashboard\Pages\Payment\DetailPayment;
+use App\Livewire\Dashboard\Pages\Payment\Index as PaymentIndex;
 use App\Livewire\Dashboard\Pages\Promo\Index as IndexPromo;
 use App\Livewire\Dashboard\Pages\User\Index as IndexUser;
 use App\Livewire\General\Pages\CarDetail\Index as CarDetailIndex;
@@ -20,7 +23,7 @@ use Laravel\Fortify\Features;
 
 Route::get('/', Index::class)->name('home');
 
-Route::view('dashboard', 'dashboard')
+Route::get('dashboard', DashboardIndex::class)
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
@@ -47,9 +50,6 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
-
-
-
     Route::prefix('dashboard')->name('dashboard.')->group(function () {
 
         Route::prefix('brand')->name('brand.')->group(function () {
@@ -58,8 +58,8 @@ Route::middleware(['auth'])->group(function () {
 
         Route::prefix('car')->name('car.')->group(function () {
             Route::get('/', IndexCar::class)->name('index');
-            Route::get('/{slug}', DetailCar::class)->name('detail');
             Route::get('/create', CreateCar::class)->name('create');
+            Route::get('/{slug}', DetailCar::class)->name('detail');
         });
 
         Route::prefix('booking')->name('booking.')->group(function () {
@@ -76,6 +76,11 @@ Route::middleware(['auth'])->group(function () {
 
         Route::prefix('promo')->name('promo.')->group(function () {
             Route::get('/', IndexPromo::class)->name('index');
+        });
+
+        Route::prefix('payment')->name('payment.')->group(function () {
+            Route::get('/', PaymentIndex::class)->name('index');
+            Route::get('/{trasaction_id}', DetailPayment::class)->name('detail');
         });
     });
 });

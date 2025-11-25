@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('photo', 255)->nullable();
             $table->string('phone', 30)->nullable();
             $table->enum('role', ['user', 'admin']);
-            $table->text('address')->nullable();
             $table->timestamps();
         });
 

@@ -14,6 +14,7 @@ class UserDocument extends Model
         'user_id',
         'ktp',
         'sim',
+        'address',
     ];
 
     public function user(): BelongsTo

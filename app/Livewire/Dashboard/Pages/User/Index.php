@@ -47,6 +47,12 @@ class Index extends Component
         $this->dispatch('trigger-updated-users');
     }
 
+    public function showDetail($userId)
+    {
+        $this->dispatch('setUserIdDetail', $userId);
+        Flux::modal('modal-detail-user')->show();
+    }
+
     #[\Livewire\Attributes\Computed]
     public function users()
     {

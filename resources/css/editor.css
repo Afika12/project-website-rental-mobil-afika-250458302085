@@ -1,0 +1,103 @@
+
+/* editor content */
+@layer utilities {
+    .editor-content {
+        @apply prose prose-neutral max-w-none dark:prose-invert;
+
+        /* Heading support */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            @apply font-bold text-neutral-800 dark:text-neutral-100;
+        }
+
+        /* Paragraphs */
+        p {
+            @apply text-base leading-relaxed text-neutral-700 dark:text-neutral-300;
+        }
+
+        /* Blockquote */
+        blockquote {
+            @apply border-l-4 border-blue-500 pl-4 italic text-neutral-600 dark:text-neutral-300 dark:border-blue-400;
+        }
+
+        /* Lists */
+        ul {
+            @apply list-disc text-neutral-700 dark:text-neutral-300;
+        }
+
+        ol {
+            @apply list-decimal text-neutral-700 dark:text-neutral-300;
+        }
+
+        li {
+            @apply mb-1;
+        }
+
+        /* Inline formatting */
+        strong {
+            @apply font-semibold text-neutral-900 dark:text-white;
+        }
+
+        em {
+            @apply italic;
+        }
+
+        u {
+            @apply underline;
+        }
+
+        s {
+            @apply line-through;
+        }
+
+        /* Link */
+        a {
+            @apply text-blue-600 dark:text-blue-400 hover:underline;
+        }
+
+        /* Code */
+        code {
+            @apply bg-neutral-200 dark:bg-neutral-700 text-sm px-1 py-0.5 rounded;
+        }
+
+        pre {
+            @apply bg-neutral-900 text-white p-4 rounded text-sm overflow-x-auto;
+        }
+
+        /* Highlight (anggap highlight seperti mark) */
+        mark {
+            @apply bg-yellow-300 text-black dark:bg-yellow-500 dark:text-black px-1;
+        }
+
+        /* Alignment */
+        .text-left {
+            @apply text-left;
+        }
+
+        .text-center {
+            @apply text-center;
+        }
+
+        .text-right {
+            @apply text-right;
+        }
+
+        /* Tables */
+        table {
+            @apply w-full table-auto border-collapse mt-4;
+        }
+
+        th {
+            @apply bg-neutral-100 dark:bg-neutral-700 text-left px-4 py-2;
+        }
+
+        td {
+            @apply border-t border-neutral-300 dark:border-neutral-700 px-4 py-2;
+        }
+    }
+}
+
