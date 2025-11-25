@@ -11,15 +11,13 @@
                     </h2>
                 </div>
                 <div class="w-full px-4 lg:w-1/2">
-                    <div class="flex flex-wrap lg:justify-end">
-                        <a href="#"
-                            class="hover:bg-shadow-1 my-1 mr-4 inline-flex rounded-md bg-white px-7 py-3 text-base font-medium text-accent transition">
+                    <div class="flex gap-3 flex-wrap lg:justify-end">
+                        <flux:button variant="primary" class="bg-white! text-accent! dark:text-accent!">
                             Booking Sekarang
-                        </a>
-                        <a href="#"
-                            class="my-1 inline-flex rounded-md bg-secondary px-7 py-3 text-base font-medium text-white transition hover:bg-opacity-90 border border-secondary hover:bg-secondary">
+                        </flux:button>
+                        <flux:button variant="outline" color="zinc" class="bg-transparent! border border-white/50! hover:bg-white/10 text-white!">
                             Lihat Ketentuan
-                        </a>
+                        </flux:button>
                     </div>
                 </div>
             </div>

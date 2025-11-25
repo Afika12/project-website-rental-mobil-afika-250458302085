@@ -4,6 +4,7 @@ use App\Livewire\Dashboard\Pages\Brand\Index as IndexBrand;
 use App\Livewire\Dashboard\Pages\Car\Index as IndexCar;
 use App\Livewire\Dashboard\Pages\Review\Index as IndexReview;
 use App\Livewire\Dashboard\Pages\Booking\Index as IndexBooking;
+use App\Livewire\Dashboard\Pages\Car\CreateCar;
 use App\Livewire\Dashboard\Pages\Promo\Index as IndexPromo;
 use App\Livewire\Dashboard\Pages\User\Index as IndexUser;
 use App\Livewire\General\Pages\CarDetail\Index as CarDetailIndex;
@@ -56,6 +57,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::prefix('car')->name('car.')->group(function () {
             Route::get('/', IndexCar::class)->name('index');
+            Route::get('/create', CreateCar::class)->name('create');
         });
 
         Route::prefix('booking')->name('booking.')->group(function () {

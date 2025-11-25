@@ -65,7 +65,6 @@ select:focus[data-flux-control] {
     @apply size-4;
 } */
 
-
 /* Re-assign Flux's gray of choice... */
 @theme {
     --color-zinc-50: var(--color-neutral-50);
@@ -82,15 +81,15 @@ select:focus[data-flux-control] {
 }
 
 @theme {
-    --color-accent: var(--color-sky-600);
-    --color-accent-content: var(--color-sky-600);
+    --color-accent: var(--color-emerald-600);
+    --color-accent-content: var(--color-emerald-600);
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-sky-600);
-        --color-accent-content: var(--color-sky-400);
+        --color-accent: var(--color-emerald-600);
+        --color-accent-content: var(--color-emerald-400);
         --color-accent-foreground: var(--color-white);
     }
 }

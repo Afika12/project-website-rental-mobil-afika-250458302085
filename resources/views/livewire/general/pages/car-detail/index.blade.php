@@ -1,4 +1,4 @@
-<div class="">
+<div class="py-10 md:py-16 lg:py-20">
 
     <div class="container mx-auto px-4">
         <div class="flex flex-col gap-4 md:gap-5 lg:gap-6">
@@ -103,7 +103,6 @@
 
                     <flux:tab.panel name="description">
                         <flux:card>
-
                             {{ $this->car->description }}
                         </flux:card>
                     </flux:tab.panel>
@@ -116,20 +115,20 @@
 
                                     {{-- Avatar --}}
                                     <img src="{{ $review->user->avatar ?? '/images/default-avatar.jpg' }}"
-                                        alt="avatar" class="w-10 md:w-12 h-10 md:h-12 rounded-full object-cover flex-shrink-0" />
+                                        alt="avatar" class="size-8 md:size-10 rounded-full object-cover flex-shrink-0" />
 
                                     <div class="flex flex-col w-full gap-1">
 
                                         {{-- User Name & Rating --}}
                                         <div class="flex items-center justify-between">
-                                            <h4 class="font-semibold text-lg text-dark dark:text-white">
+                                            <h4 class="font-semibold text-sm md:text-base text-dark dark:text-white">
                                                 {{ $review->user->name ?? 'Unknown User' }}
                                             </h4>
 
                                             {{-- Stars Rating --}}
                                             <div class="flex items-center gap-0.5">
                                                 @for ($i = 1; $i <= 5; $i++)
-                                                    <svg class="w-5 h-5 {{ $i <= $review->rating ? 'text-yellow-400' : 'text-gray-300 dark:text-gray-600' }}"
+                                                    <svg class="size-3 md:size-4 {{ $i <= $review->rating ? 'text-yellow-400' : 'text-gray-300 dark:text-gray-600' }}"
                                                         fill="currentColor" viewBox="0 0 20 20">
                                                         <path
                                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.286 3.967c.3.921-.755 1.688-1.538 1.118l-3.385-2.46a1 1 0 00-1.176 0l-3.386 2.46c-.782.57-1.838-.197-1.538-1.118l1.286-3.967a1 1 0 00-.364-1.118L2.048 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
@@ -144,7 +143,7 @@
                                         </p>
 
                                         {{-- Comment --}}
-                                        <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                                        <p class="text-neutral-700 text-sm dark:text-neutral-300 leading-relaxed">
                                             {{ $review->comment }}
                                         </p>
                                     </div>

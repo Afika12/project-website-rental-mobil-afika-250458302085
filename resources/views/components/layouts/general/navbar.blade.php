@@ -7,10 +7,10 @@
     <div class="container mx-auto px-4">
         <div class="relative -mx-4 flex items-center justify-be tween">
             <div class="flex w-full items-center justify-between px-4">
-                <div class="w-60 max-w-full px-4">
-                    <a href="" class="block w-full py-5">
-                        <img src="assets/images/logo/logo.svg" alt="logo" class="block w-full dark:hidden" />
-                        <img src="assets/images/logo/logo-white.svg" alt="logo" class="hidden w-full dark:block" />
+                <div class="w-fit max-w-full px-4">
+                    <a href="" class="block w-full">
+                        <img src="/images/logo/logo-app.webp" alt="logo" class="block size-18 dark:hidden" />
+                        <img src="/images/logo/logo-app.webp" alt="logo" class="hidden size-18 dark:block" />
                     </a>
                 </div>
                 <div>

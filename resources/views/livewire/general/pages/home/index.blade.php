@@ -27,7 +27,9 @@
                         </p>
                         <div class="flex flex-wrap gap-2 md:gap-3 lg:gap-3 items-center">
                             <flux:button variant="primary">
-                                Cari Mobil Sekarang
+                                <a href="{{ route('car.list') }}">
+                                    Cari Mobil Sekarang
+                                </a>
                             </flux:button>
 
                             <flux:button variant="outline">
