@@ -18,13 +18,13 @@
                 <flux:button icon="plus-circle" size="sm" type="outline" variant="primary" class=""
                     href="{{ route('dashboard.car.create') }}">
                     Tambah Mobil
-            </flux:button>
+                </flux:button>
             </div>
             <div
                 class="overflow-x-auto rounded-lg overflow-hidden  border border-neutral-200 dark:border-neutral-700 bg-neutral-900/50">
                 <flux:table variant="segmented" :paginate="$this->cars"
                     container:class="min-w-full text-sm text-left rounded-lg! overflow-hidden py-2 px-5!">
-                    <flux:table.columns >
+                    <flux:table.columns>
                         <flux:table.column sortable :sorted="$sortBy === 'name'" :direction="$sortDirection"
                             wire:click="sort('name')">Customer</flux:table.column>
                         <flux:table.column sortable :sorted="$sortBy === 'model'" :direction="$sortDirection"
@@ -38,8 +38,13 @@
                         @forelse ($this->cars as $car)
                             <flux:table.row :key="$car->id">
                                 <flux:table.cell class="flex items-center gap-3">
-                                    <flux:avatar size="md"
-                                        src="{{ $car->attachments->first()?->getUrl() ?? '/images/default-car.webp' }}" />
+                                    @php
+                                        $attachment = $car->attachments->first();
+                                        $photo = $attachment
+                                            ? asset('storage/' . ltrim($attachment->image, '/'))
+                                            : asset('images/default-car.webp');
+                                    @endphp
+                                    <flux:avatar size="md" src="{{ $photo }}" />
 
                                     {{ $car->name }}
                                 </flux:table.cell>
@@ -50,9 +55,16 @@
                                 <flux:table.cell variant="strong">{{ $car->year }}</flux:table.cell>
 
                                 <flux:table.cell>
-                                    <flux:button variant="ghost" size="sm" icon="ellipsis-horizontal"
-                                        inset="top bottom">
-                                    </flux:button>
+                                    <flux:dropdown>
+                                        <flux:button variant="ghost" size="sm" icon:trailing="ellipsis-vertical"></flux:button>
+                                        <flux:menu>
+                                            <flux:menu.item icon="eye" href="{{ route('dashboard.car.detail', $car->slug) }}">
+                                                Detail
+                                            </flux:menu.item>
+                                            <flux:menu.item variant="danger" icon="trash"
+                                                wire:click="confirmDelete({{ $car->id }})">Hapus</flux:menu.item>
+                                        </flux:menu>
+                                    </flux:dropdown>
                                 </flux:table.cell>
                             </flux:table.row>
                         @empty

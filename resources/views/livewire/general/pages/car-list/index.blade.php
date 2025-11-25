@@ -4,7 +4,8 @@
 
     <section class="bg-gray-2 py-12 md:py-16 lg:py-20">
         <div class="container mx-auto px-4 flex flex-col gap-8 w-full">
-            <div class="w-full bg-white dark:bg-neutral-800 p-4 md:p-6 rounded-2xl shadow-sm sticky top-20 md:top-24 z-10">
+            <div
+                class="w-full bg-white dark:bg-neutral-800 p-4 md:p-6 rounded-2xl shadow-sm sticky top-20 md:top-24 z-10">
                 <div class="flex flex-col gap-6">
                     <!-- Title & Subtitle -->
                     <div class="flex flex-col gap-1">
@@ -61,7 +62,14 @@
             hover:cursor-pointer transform-gpu transition-transform
             hover:[transform:rotateX(6deg)_rotateY(-6deg)_translateY(-4px)]
             [perspective:1000px] box-border">
-                        <img src="{{ $car->attachments->first()?->getUrl() ?? '/images/default-car.webp' }}"
+
+                        @php
+                            $attachment = $car->attachments->first();
+                            $photo = $attachment
+                                ? asset('storage/' . ltrim($attachment->image, '/'))
+                                : asset('images/default-car.webp');
+                        @endphp
+                        <img src="{{ $photo }}"
                             alt="image" class="w-full rounded-xl" />
 
                         <div class="p-3 md:p-4 flex flex-col justify-center gap-1">

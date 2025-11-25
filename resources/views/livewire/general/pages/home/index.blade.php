@@ -233,8 +233,15 @@
         hover:cursor-pointer transform-gpu transition-transform
         hover:[transform:rotateX(6deg)_rotateY(-6deg)_translateY(-4px)]
         [perspective:1000px]">
-                        <img src="{{ $car->attachments->first()?->getUrl() ?? '/images/default-car.webp' }}"
-                            alt="image" class="w-full rounded-xl" />
+
+                        @php
+                            $attachment = $car->attachments->first();
+                            $photo = $attachment
+                                ? asset('storage/' . ltrim($attachment->image, '/'))
+                                : asset('images/default-car.webp');
+                        @endphp
+                        <img src="{{ $photo }}"
+                            alt="Image Car" class="w-full rounded-xl" />
 
                         <div class="p-3 md:p-4 flex flex-col justify-center gap-1">
                             <h5 class="block text-base md:text-xl text-dark dark:text-white">

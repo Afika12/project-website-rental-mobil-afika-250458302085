@@ -28,6 +28,7 @@ class Index extends Component
     public function cars()
     {
         return Car::query()
+            ->with(['attachments', 'brand'])
             ->when($this->search, fn($query) => $query->where('name', 'like', '%' . $this->search . '%'))
             ->tap(fn($query) => $this->sortBy ? $query->orderBy($this->sortBy, $this->sortDirection) : $query)
             ->paginate(10);

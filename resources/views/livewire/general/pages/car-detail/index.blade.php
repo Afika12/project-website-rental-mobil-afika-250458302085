@@ -5,29 +5,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
                 <div class="swiper-cars !h-full overflow-hidden rounded-2xl ">
                     <div class="swiper-wrapper">
-                        {{-- @forelse ($this->car->attachments as $attachment) --}}
-                        <div class="swiper-slide relative w-full h-full">
-                            <img src="https://files.belanjamobil.co.id/media/items/None/20250329205944list_mobil_daihatsu_bekas.webp"
-                                alt="ALT Mobil Attachment" class="w-full h-full object-cover" />
+                        @forelse ($this->car->attachments as $attachment)
+                            <div class="swiper-slide relative w-full h-full">
+                                <img src="{{ asset('storage/' . ltrim($attachment->image, '/')) }}"
+                                    alt="ALT Mobil Attachment" class="w-full h-full object-cover" />
 
-                        </div>
-                        <div class="swiper-slide relative w-full h-full">
-                            <img src="https://assets.promediateknologi.id/crop/0x0:0x0/x/photo/p3/83/2024/07/23/Toyota-Veloz-3989382387.jpg"
-                                alt="ALT Mobil Attachment" class="w-full h-full object-cover" />
-
-                        </div>
-                        <div class="swiper-slide relative w-full h-full">
-                            <img src="https://blog.carro.id/wp-content/uploads/2021/04/4e647ed3f7624c419da8e9e3f7262e00-e1619529372254.jpg"
-                                alt="ALT Mobil Attachment" class="w-full h-full object-cover" />
-
-                        </div>
-                        {{-- @empty
-                            <div class="swiper-slide flex items-center justify-center w-full h-full bg-[#95CAD3] p-4">
+                            </div>
+                        @empty
+                            <div class="swiper-slide flex items-center justify-center w-full h-full bg-accent p-4">
                                 <flux:text class="text-sm md:text-base font-medium text-white">
-                                    Belum ada artikel
+                                    Belum foto tersedia untuk mobil ini.
                                 </flux:text>
                             </div>
-                        @endforelse --}}
+                        @endforelse
                     </div>
 
                     <!-- Pagination & Navigation -->
@@ -68,6 +58,20 @@
                         </flux:card>
                         <flux:card class="p-3 bg-transparent flex flex-row items-center gap-3">
                             <div
+                                class="p-2 rounded-md text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-700/50 w-fit">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+                                </svg>
+                            </div>
+                            <div class="flex flex-col">
+                                <flux:heading class="opacity-70 text-sm">Total Seat: </flux:heading>
+                                <h5 class="capitalize font-semibold">{{ $this->car->seats }}</h5>
+                            </div>
+                        </flux:card>
+                        <flux:card class="p-3 bg-transparent flex flex-row items-center gap-3">
+                            <div
                                 class="p-2 rounded-md text-blue-700 dark:text-blue-400 bg-blue-100 dark:bg-blue-700/50 w-fit">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 24 24">
@@ -103,7 +107,7 @@
 
                     <flux:tab.panel name="description">
                         <flux:card>
-                            {{ $this->car->description }}
+                             {!! $this->car->description ?? '' !!}
                         </flux:card>
                     </flux:tab.panel>
                     <flux:tab.panel name="review">
@@ -115,7 +119,8 @@
 
                                     {{-- Avatar --}}
                                     <img src="{{ $review->user->avatar ?? '/images/default-avatar.jpg' }}"
-                                        alt="avatar" class="size-8 md:size-10 rounded-full object-cover flex-shrink-0" />
+                                        alt="avatar"
+                                        class="size-8 md:size-10 rounded-full object-cover flex-shrink-0" />
 
                                     <div class="flex flex-col w-full gap-1">
 
