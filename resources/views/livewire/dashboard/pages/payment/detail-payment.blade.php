@@ -13,7 +13,7 @@
                     </div>
                     @if (auth()->user()->isAdmin())
                         <flux:button icon="pencil" size="sm" wire:click="changeStatus({{ $transactionSelected->payment->id }})">
-                            Ubah Status Cepat
+                            Ubah Status
                         </flux:button>
                     @endif
                 </div>
@@ -21,7 +21,7 @@
                     <flux:accordion.item expanded>
                         <flux:accordion.heading>Detail Mobil</flux:accordion.heading>
                         <flux:accordion.content transition>
-                            <div class="flex flex-col gap-4">
+                            <div class="flex flex-col gap-4 py-2">
                                 <div class="flex gap-4">
                                     @php
                                         $attachment = $transactionSelected->carAttachments->first();
@@ -53,7 +53,7 @@
                         <flux:accordion.heading>Detail Waktu</flux:accordion.heading>
 
                         <flux:accordion.content transition>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                                 <flux:card class="p-3 bg-transparent flex flex-row items-center gap-3">
                                     <div
                                         class="p-2 rounded-md text-sky-700 dark:text-sky-400 bg-sky-100 dark:bg-sky-700/50 w-fit">
@@ -71,13 +71,13 @@
                                         </svg>
                                     </div>
                                     <div class="flex flex-col">
-                                        <flux:heading class="opacity-70 text-sm">Tanggal Awal: </flux:heading>
+                                        <flux:heading class="opacity-70 text-xs">Tanggal Awal: </flux:heading>
                                         <h5 class="capitalize font-semibold">
                                             {{ \Carbon\Carbon::parse($transactionSelected->start_date)->translatedFormat('d F Y') }}
                                         </h5>
                                     </div>
                                 </flux:card>
-                                <flux:card class="p-3 bg-transparent flex flex-row items-center gap-3">
+                                <flux:card class="p-3 bg-transparent flex flex-row items-center py-2 gap-3">
                                     <div
                                         class="p-2 rounded-md text-sky-700 dark:text-sky-400 bg-sky-100 dark:bg-sky-700/50 w-fit">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -90,7 +90,7 @@
                                         </svg>
                                     </div>
                                     <div class="flex flex-col">
-                                        <flux:heading class="opacity-70 text-sm">Tanggal Akhir: </flux:heading>
+                                        <flux:heading class="opacity-70 text-xs">Tanggal Akhir: </flux:heading>
                                         <h5 class="capitalize font-semibold">
                                             {{ \Carbon\Carbon::parse($transactionSelected->end_date)->translatedFormat('d F Y') }}
                                         </h5>
@@ -103,7 +103,7 @@
                     <flux:accordion.item expanded>
                         <flux:accordion.heading>Total Harga</flux:accordion.heading>
                         <flux:accordion.content transition>
-                            <div class="w-full flex flex-col gap-5">
+                            <div class="w-full flex flex-col gap-5 py-2">
                                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                                 </div>
                                 <div class="">
@@ -121,7 +121,7 @@
                                                 <flux:table.cell class="flex items-center gap-3  max-w-50">
                                                     <flux:avatar size="xs" size="base"
                                                         src="{{ $photoCar }}" />
-                                                    <p class="text-sm line-clamp-2">
+                                                    <p class="text-xs line-clamp-2">
                                                         {{ $this->transactionSelected->car->name }}
                                                     </p>
                                                 </flux:table.cell>
@@ -182,7 +182,7 @@
                         <flux:accordion.heading>Pembayaran</flux:accordion.heading>
 
                         <flux:accordion.content transition>
-                            <div class="w-full flex flex-col gap-5">
+                            <div class="w-full flex flex-col gap-5 py-2">
                                 <div
                                     class="flex flex-col gap-2 border border-accent rounded-lg p-2 md:p-3 bg-accent/10">
                                     <h2 class="text-base md:text-xl lg:text-2xl font-semibold">Rp
@@ -203,8 +203,8 @@
                                             </svg>
                                         </div>
                                         <div class="flex flex-col">
-                                            <flux:heading class="opacity-70 text-sm">Bank: </flux:heading>
-                                            <h5 class="capitalize font-semibold">Mandiri </h5>
+                                            <flux:heading class="opacity-70 text-xs">Bank: </flux:heading>
+                                            <h5 class="capitalize font-semibold">{{ config('rekening.bank_name') }}</h5>
                                         </div>
                                     </flux:card>
                                     <flux:card class="p-3 bg-transparent flex flex-row items-center gap-3">
@@ -220,8 +220,8 @@
                                             </svg>
                                         </div>
                                         <div class="flex flex-col">
-                                            <flux:heading class="opacity-70 text-sm">No Rekening: </flux:heading>
-                                            <h5 class="capitalize font-semibold">123 123 123 </h5>
+                                            <flux:heading class="opacity-70 text-xs">No Rekening: </flux:heading>
+                                            <h5 class="capitalize font-semibold">{{ config('rekening.bank_number') }}</h5>
                                         </div>
                                     </flux:card>
                                     <flux:card class="p-3 bg-transparent flex flex-row items-center gap-3">
@@ -238,8 +238,8 @@
                                             </svg>
                                         </div>
                                         <div class="flex flex-col">
-                                            <flux:heading class="opacity-70 text-sm">Atas Nama: </flux:heading>
-                                            <h5 class="capitalize font-semibold">123 123 123 </h5>
+                                            <flux:heading class="opacity-70 text-xs">Atas Nama: </flux:heading>
+                                            <h5 class="capitalize font-semibold">{{ config('rekening.user_name') }}</h5>
                                         </div>
                                     </flux:card>
                                 </div>
@@ -265,7 +265,7 @@
                                         @endif
                                     </div>
                                     @error('image')
-                                        <flux:text class="text-sm text-red-500">{{ $message }}</flux:text>.
+                                        <flux:text class="text-xs text-red-500">{{ $message }}</flux:text>.
                                     @enderror
                                 </div>
 
@@ -275,7 +275,7 @@
                                         <flux:icon name="exclamation-triangle"
                                             class="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
 
-                                        <p class="text-sm text-red-700 dark:text-red-300 leading-relaxed">
+                                        <p class="text-xs text-red-700 dark:text-red-300 leading-relaxed">
                                             {{ auth()->user()->isAdmin() ? 'Pengguna' : 'Anda' }} belum dapat
                                             melanjutkan
                                             pembayaran karena data dokumen belum lengkap.

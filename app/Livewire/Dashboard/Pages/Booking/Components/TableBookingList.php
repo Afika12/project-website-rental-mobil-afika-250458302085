@@ -17,6 +17,12 @@ class TableBookingList extends Component
     public $sortBy = 'created_at';
     public $sortDirection = 'desc';
     public $search = '';
+    public $isAdmin;
+
+    public function mount()
+    {
+        $this->isAdmin = auth()->user()->role == 'admin';
+    }
 
     public function sort($column)
     {
@@ -57,11 +63,16 @@ class TableBookingList extends Component
     #[On('delete-confirm-booking')]
     public function delete($idSelected)
     {
-        if (!$idSelected) {
+        $booking = Booking::when(
+            !$this->isAdmin,
+            fn($query) => $query->where('user_id', auth()->id())
+        )
+            ->find($idSelected);
+
+        if (!$booking) {
             Flux::toast(variant: 'error', text: 'Item Tidak Ditemukan');
             return;
         }
-        $booking = Booking::find($idSelected);
         $booking->delete();
 
         Flux::modal('confirm-delete')->close();
@@ -79,8 +90,10 @@ class TableBookingList extends Component
     public function bookings()
     {
         return Booking::query()
-            ->with(['car', 'user', 'payment'])
-
+            ->with(['car', 'user', 'payment', 'review'])
+            ->when(!$this->isAdmin, function ($query) {
+                $query->where('user_id', auth()->user()->id);
+            })
             // 🔍 Pencarian
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
@@ -124,6 +137,12 @@ class TableBookingList extends Component
             })
 
             ->paginate(10);
+    }
+
+    public function createReview($bookingId)
+    {
+        $this->dispatch('createReview', $bookingId);
+        Flux::modal('modal-create-review')->show();
     }
 
 

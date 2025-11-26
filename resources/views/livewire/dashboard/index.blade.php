@@ -31,6 +31,21 @@
                      <flux:heading size="xl" class="tabular-nums">{{ $this->bookingTodayCount() }}</flux:heading>
                  </div>
              </flux:card>
+             <flux:card class="overflow-hidden flex items-center gap-3 h-fit col-span-2 md:col-span-1">
+                 <div class="p-2 rounded-md text-sky-700 dark:text-sky-400 bg-sky-100 dark:bg-sky-700/50 w-fit h-fit">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                         <path fill="currentColor"
+                             d="M18.483 16.767A8.5 8.5 0 0 1 8.118 7.081a1 1 0 0 1-.113.097c-.28.213-.63.292-1.33.45l-.635.144c-2.46.557-3.69.835-3.983 1.776c-.292.94.546 1.921 2.223 3.882l.434.507c.476.557.715.836.822 1.18c.107.345.071.717-.001 1.46l-.066.677c-.253 2.617-.38 3.925.386 4.506s1.918.052 4.22-1.009l.597-.274c.654-.302.981-.452 1.328-.452s.674.15 1.329.452l.595.274c2.303 1.06 3.455 1.59 4.22 1.01c.767-.582.64-1.89.387-4.507z" />
+                         <path fill="currentColor"
+                             d="m9.153 5.408l-.328.588c-.36.646-.54.969-.82 1.182q.06-.045.113-.097a8.5 8.5 0 0 0 10.366 9.686l-.02-.19c-.071-.743-.107-1.115 0-1.46c.107-.344.345-.623.822-1.18l.434-.507c1.677-1.96 2.515-2.941 2.222-3.882c-.292-.941-1.522-1.22-3.982-1.776l-.636-.144c-.699-.158-1.049-.237-1.33-.45c-.28-.213-.46-.536-.82-1.182l-.327-.588C13.58 3.136 12.947 2 12 2s-1.58 1.136-2.847 3.408"
+                             opacity="0.5" />
+                     </svg>
+                 </div>
+                 <div class="flex flex-col">
+                     <flux:text>Total Reviews {{ auth()->user()->isAdmin() ? 'Pengguna' : 'Anda' }} </flux:text>
+                     <flux:heading size="xl" class="tabular-nums">{{ $this->reviewsCount() }}</flux:heading>
+                 </div>
+             </flux:card>
              @if (auth()->user()->isAdmin())
                  <flux:card class="overflow-hidden flex items-center gap-3 h-fit col-span-2 md:col-span-1">
                      <div
@@ -209,6 +224,12 @@
                                                  href="{{ isset($order->payment->transaction_id) ? route('dashboard.payment.detail', $order->payment->transaction_id) : '#' }}">
                                                  Detail
                                              </flux:menu.item>
+                                             @if ($order->payment->status === 'FINISHED' && $order->review === null)
+                                                 <flux:menu.item icon="pencil"
+                                                     wire:click="createReview({{ $order->id }})">
+                                                     Berikan Review
+                                                 </flux:menu.item>
+                                             @endif
                                          </flux:menu>
                                      </flux:dropdown>
                                  </flux:table.cell>
@@ -219,4 +240,6 @@
              </flux:card>
          </div>
      </div>
+
+     <livewire:dashboard.review.components.modal-create-review />
  </div>

@@ -47,9 +47,14 @@
                 <flux:navlist.item icon="document" :href="route('dashboard.user.document')"
                     :current="request()->routeIs('dashboard.user.document')" wire:navigate>{{ __('Dokumen Pengguna') }}
                 </flux:navlist.item>
+                @if (auth()->user()->isUser())
+                    <flux:navlist.item icon="credit-card" :href="route('dashboard.booking.index')"
+                        :current="request()->routeIs('dashboard.booking.index')" wire:navigate>
+                        {{ __('Riwayat Booking') }}
+                    </flux:navlist.item>
+                @endif
             </flux:navlist.group>
         </flux:navlist>
-
         <flux:spacer />
 
 

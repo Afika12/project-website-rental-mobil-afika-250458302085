@@ -68,9 +68,6 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/{slug}', DetailCar::class)->name('detail');
             });
 
-            Route::prefix('booking')->name('booking.')->group(function () {
-                Route::get('/', IndexBooking::class)->name('index');
-            });
 
             Route::prefix('review')->name('review.')->group(function () {
                 Route::get('/', IndexReview::class)->name('index');
@@ -81,6 +78,9 @@ Route::middleware(['auth'])->group(function () {
             });
         });
 
+        Route::prefix('booking')->name('booking.')->group(function () {
+            Route::get('/', IndexBooking::class)->name('index');
+        });
 
         Route::prefix('user')->name('user.')->group(function () {
             Route::get('/', IndexUser::class)->name('index')->middleware('admin');

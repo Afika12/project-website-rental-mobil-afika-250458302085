@@ -68,11 +68,18 @@
                                          href="{{ route('dashboard.payment.detail', $booking->payment->transaction_id ?? '#') }}">
                                          Detail
                                      </flux:menu.item>
-                                     <flux:menu.item icon="pencil" wire:click="changeStatus({{ $booking->id }})">
-                                         Ubah Status Cepat
-                                     </flux:menu.item>
-                                     <flux:menu.item variant="danger" icon="trash"
-                                         wire:click="confirmDelete({{ $booking->id }})">Hapus</flux:menu.item>
+                                     @if ($booking->payment->status === 'FINISHED' && $booking->review === null)
+                                         <flux:menu.item icon="pencil" wire:click="createReview({{ $booking->id }})">
+                                             Berikan Review
+                                         </flux:menu.item>
+                                     @endif
+                                     @if ($isAdmin)
+                                         <flux:menu.item icon="pencil" wire:click="changeStatus({{ $booking->id }})">
+                                             Ubah Status Cepat
+                                         </flux:menu.item>
+                                         <flux:menu.item variant="danger" icon="trash"
+                                             wire:click="confirmDelete({{ $booking->id }})">Hapus</flux:menu.item>
+                                     @endif
                                  </flux:menu>
                              </flux:dropdown>
                          </flux:table.cell>
@@ -88,4 +95,6 @@
              </flux:table.rows>
          </flux:table>
      </div>
+
+     <livewire:dashboard.review.components.modal-create-review />
  </div>

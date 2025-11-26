@@ -4,8 +4,10 @@ namespace App\Livewire\Dashboard;
 
 use App\Models\Booking;
 use App\Models\PromoCode;
+use App\Models\Review;
 use App\Models\User;
 use Carbon\CarbonPeriod;
+use Flux\Flux;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -42,7 +44,7 @@ class Index extends Component
         )
             ->groupBy('date')
             ->get()
-            ->keyBy(fn ($row) => $row->date);
+            ->keyBy(fn($row) => $row->date);
 
         $period = CarbonPeriod::create(now()->startOfMonth(), now()->endOfMonth());
 
@@ -61,19 +63,29 @@ class Index extends Component
     }
 
 
+    #[Computed()]
     public function pendingBookingCount()
     {
         if ($this->user->role == 'admin') {
-            return Booking::whereHas( 'payment', function ($query) { $query->where('status', 'PENDING'); })->count();
+            return Booking::whereHas('payment', function ($query) {
+                $query->where('status', 'PENDING');
+            })->count();
         }
-        return $this->user->bookings()->whereHas('payment', function ($query) { $query->where('status', 'PENDING'); })->count();
+        return $this->user->bookings()->whereHas('payment', function ($query) {
+            $query->where('status', 'PENDING');
+        })->count();
     }
 
+
+
+    #[Computed()]
 
     public function userCount()
     {
         return User::count();
     }
+
+    #[Computed()]
     public function bookingTodayCount()
     {
         if ($this->user->role == 'admin') {
@@ -89,6 +101,12 @@ class Index extends Component
             ->where('end_date', '>=', date('Y-m-d'))->count();
     }
 
+    public function createReview($bookingId)
+    {
+        $this->dispatch('createReview', $bookingId);
+        Flux::modal('modal-create-review')->show();
+    }
+
 
     #[Computed()]
     public function latestBookings()
@@ -98,7 +116,7 @@ class Index extends Component
             function ($query) {
                 $query->where('user_id', $this->user->id);
             }
-        )->with('car', 'user', 'payment')->latest()->limit(10)->get();
+        )->with('car', 'user', 'payment', 'review')->latest()->limit(10)->get();
     }
 
     public function loadUser()
@@ -110,6 +128,18 @@ class Index extends Component
     public function bookeds()
     {
         return $this->user->bookings();
+    }
+
+
+    #[Computed()]
+    public function reviewsCount()
+    {
+        return Review::when(
+            $this->userRole !== 'admin',
+            function ($query) {
+                $query->where('user_id', $this->user->id);
+            }
+        )->count();
     }
     public function render()
     {

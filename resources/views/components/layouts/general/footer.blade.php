@@ -7,8 +7,8 @@
                 <div class="w-full px-4 sm:w-2/3 lg:w-3/12">
                     <div class="mb-10 w-full">
                         <a href="#" class="mb-6 inline-block max-w-[160px]">
-                            <img src="assets/images/logo/logo.svg" alt="logo" class="max-w-full dark:hidden" />
-                            <img src="assets/images/logo/logo-white.svg" alt="logo"
+                            <img src="/images/logo/logo-app.webp" alt="logo" class="max-w-full dark:hidden" />
+                            <img src="/images/logo/logo-app.webp" alt="logo"
                                 class="hidden max-w-full dark:block" />
                         </a>
                         <p class="mb-7 text-base text-body-color dark:text-dark-6">
