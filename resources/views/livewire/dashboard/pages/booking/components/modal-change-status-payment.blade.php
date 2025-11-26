@@ -24,13 +24,23 @@
                 </div>
             </flux:select.option>
 
-            <flux:select.option value="SUCCESS">
+            <flux:select.option value="ACCEPTED">
                 <div class="flex items-center gap-2 ">
                     <div
                         class="p-1 bg-green-100 text-green-700 dark:bg-green-200/20 dark:text-green-400 border-none rounded-lg">
                         <flux:icon.check-badge variant="mini" class="text-green-500" />
                     </div>
-                    Success
+                    Accepted
+                </div>
+            </flux:select.option>
+
+            <flux:select.option value="FINISHED">
+                <div class="flex items-center gap-2 ">
+                    <div
+                        class="p-1 bg-blue-100 text-blue-700 dark:bg-blue-200/20 dark:text-blue-400 border-none rounded-lg">
+                        <flux:icon.check-badge variant="mini" class="text-blue-500" />
+                    </div>
+                    Finished
                 </div>
             </flux:select.option>
 

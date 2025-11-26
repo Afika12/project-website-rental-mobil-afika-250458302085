@@ -98,3 +98,16 @@ select:focus[data-flux-control] {
 }
 
 
+
+/* carousel */
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+    height: fit-content;
+}

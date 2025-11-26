@@ -5,7 +5,8 @@ namespace App\Livewire\Dashboard;
 use App\Models\Booking;
 use App\Models\PromoCode;
 use App\Models\User;
-use Illuminate\Container\Attributes\Auth;
+use Carbon\CarbonPeriod;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -14,14 +15,7 @@ class Index extends Component
     public $user;
     public $isVerifiedProfile;
     public $userRole;
-
-
-    public $data = [
-        ['date' => '2025-11-24', 'visitors' => 267],
-        ['date' => '2025-11-23', 'visitors' => 0],
-        ['date' => '2025-11-22', 'visitors' => 269],
-        ['date' => '2025-11-21', 'visitors' => 267],
-    ];
+    public $bookers = [];
 
 
     public function mount()
@@ -29,6 +23,50 @@ class Index extends Component
         $this->loadUser();
         $this->userRole = $this->user->role;
         $this->isVerifiedProfile = $this->user->isVerified();
+        $this->loadDataBookers();
+    }
+
+    public function loadDataBookers()
+    {
+        $query = Booking::query()
+            ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year);
+
+        if ($this->userRole !== 'admin') {
+            $query->where('user_id', $this->user->id);
+        }
+
+        $bookings = $query->select(
+            DB::raw('DATE(created_at) as date'),
+            DB::raw('count(*) as bookers')
+        )
+            ->groupBy('date')
+            ->get()
+            ->keyBy(fn ($row) => $row->date);
+
+        $period = CarbonPeriod::create(now()->startOfMonth(), now()->endOfMonth());
+
+        $chartData = [];
+        foreach ($period as $date) {
+            $formattedDate = $date->format('Y-m-d');
+            $chartData[] = [
+                'date' => $formattedDate,
+                'bookers' => $bookings->get($formattedDate)->bookers ?? 0,
+            ];
+        }
+
+        // dd($chartData);
+
+        $this->bookers =  array_reverse($chartData);
+    }
+
+
+    public function pendingBookingCount()
+    {
+        if ($this->user->role == 'admin') {
+            return Booking::whereHas( 'payment', function ($query) { $query->where('status', 'PENDING'); })->count();
+        }
+        return $this->user->bookings()->whereHas('payment', function ($query) { $query->where('status', 'PENDING'); })->count();
     }
 
 
@@ -45,10 +83,10 @@ class Index extends Component
     }
 
     #[Computed()]
-    public function promoCount()
+    public function promoActiveCount()
     {
-        return PromoCode::where('start_date', '>', date('Y-m-d'))
-            ->where('end_date', '>', date('Y-m-d'))->count();
+        return PromoCode::where('start_date', '<=', date('Y-m-d'))
+            ->where('end_date', '>=', date('Y-m-d'))->count();
     }
 
 

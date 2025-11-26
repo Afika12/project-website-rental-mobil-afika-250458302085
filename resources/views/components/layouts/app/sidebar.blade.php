@@ -20,22 +20,32 @@
             </flux:navlist.group>
         </flux:navlist>
 
+        @if (auth()->user()->isAdmin())
+            <flux:navlist variant="outline">
+                <flux:navlist.group :heading="__('Management')" class="grid">
+                    <flux:navlist.item icon="funnel" :href="route('dashboard.brand.index')"
+                        :current="request()->routeIs('dashboard.brand.index')" wire:navigate>{{ __('Brand Mobil') }}
+                    </flux:navlist.item>
+                    <flux:navlist.item icon="key" :href="route('dashboard.car.index')"
+                        :current="request()->routeIs('dashboard.car.index')" wire:navigate>{{ __('Mobil') }}
+                    </flux:navlist.item>
+                    <flux:navlist.item icon="users" :href="route('dashboard.user.index')"
+                        :current="request()->routeIs('dashboard.user.index')" wire:navigate>{{ __('Pengguna') }}
+                    </flux:navlist.item>
+                    <flux:navlist.item icon="ticket" :href="route('dashboard.promo.index')"
+                        :current="request()->routeIs('dashboard.promo.index')" wire:navigate>{{ __('Promo') }}
+                    </flux:navlist.item>
+                    <flux:navlist.item icon="credit-card" :href="route('dashboard.booking.index')"
+                        :current="request()->routeIs('dashboard.booking.index')" wire:navigate>{{ __('Booking') }}
+                    </flux:navlist.item>
+                </flux:navlist.group>
+            </flux:navlist>
+        @endif
+
         <flux:navlist variant="outline">
-            <flux:navlist.group :heading="__('Management')" class="grid">
-                <flux:navlist.item icon="funnel" :href="route('dashboard.brand.index')"
-                    :current="request()->routeIs('dashboard.brand.index')" wire:navigate>{{ __('Brand Mobil') }}
-                </flux:navlist.item>
-                <flux:navlist.item icon="key" :href="route('dashboard.car.index')"
-                    :current="request()->routeIs('dashboard.car.index')" wire:navigate>{{ __('Mobil') }}
-                </flux:navlist.item>
-                <flux:navlist.item icon="users" :href="route('dashboard.user.index')"
-                    :current="request()->routeIs('dashboard.user.index')" wire:navigate>{{ __('Pengguna') }}
-                </flux:navlist.item>
-                <flux:navlist.item icon="ticket" :href="route('dashboard.promo.index')"
-                    :current="request()->routeIs('dashboard.promo.index')" wire:navigate>{{ __('Promo') }}
-                </flux:navlist.item>
-                <flux:navlist.item icon="credit-card" :href="route('dashboard.booking.index')"
-                    :current="request()->routeIs('dashboard.booking.index')" wire:navigate>{{ __('Booking') }}
+            <flux:navlist.group :heading="__('Data Pengguna')" class="grid">
+                <flux:navlist.item icon="document" :href="route('dashboard.user.document')"
+                    :current="request()->routeIs('dashboard.user.document')" wire:navigate>{{ __('Dokumen Pengguna') }}
                 </flux:navlist.item>
             </flux:navlist.group>
         </flux:navlist>

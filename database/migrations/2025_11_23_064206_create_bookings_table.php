@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('car_id')->constrained('cars')->onDelete('cascade');
             $table->date('start_date');
             $table->date('end_date');
+            $table->integer('total_days');
             $table->integer('total_price');
             $table->text('message')->nullable();
             $table->timestamps();

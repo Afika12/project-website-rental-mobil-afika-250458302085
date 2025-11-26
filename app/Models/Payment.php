@@ -15,6 +15,7 @@ class Payment extends Model
         'booking_id',
         'amount',
         'status',
+        'image',
         'transaction_id',
     ];
 

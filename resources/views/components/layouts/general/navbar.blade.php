@@ -8,7 +8,7 @@
         <div class="relative -mx-4 flex items-center justify-be tween">
             <div class="flex w-full items-center justify-between px-4">
                 <div class="w-fit max-w-full px-4">
-                    <a href="" class="block w-full">
+                    <a href="{{ route('home') }}" class="block w-full">
                         <img src="/images/logo/logo-app.webp" alt="logo" class="block size-18 dark:hidden" />
                         <img src="/images/logo/logo-app.webp" alt="logo" class="hidden size-18 dark:block" />
                     </a>
@@ -46,9 +46,15 @@
                     </nav>
                 </div>
                 <div class="hidden justify-end pr-16 sm:flex lg:pr-0">
-                    <flux:button variant="primary">
-                        Booking Sekarang
-                    </flux:button>
+                    @if (auth()->check())
+                        <flux:button variant="primary" href="{{ route('dashboard') }}" wire:navigate>
+                            Dashboard
+                        </flux:button>
+                    @else
+                        <flux:button variant="primary" href="{{ route('login') }}" wire:navigate>
+                            Booking Sekarang
+                        </flux:button>
+                    @endif
                 </div>
             </div>
         </div>

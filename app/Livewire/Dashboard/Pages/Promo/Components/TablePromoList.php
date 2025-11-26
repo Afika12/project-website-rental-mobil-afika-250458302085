@@ -4,17 +4,29 @@ namespace App\Livewire\Dashboard\Pages\Promo\Components;
 
 use App\Models\PromoCode;
 use Flux\Flux;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class TablePromoList extends Component
 {
-    public $promos;
+
+    use \Livewire\WithPagination;
     public $promoId;
 
-    public function mount()
+
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
+    public $search = '';
+
+    public function sort($column)
     {
-        $this->loadPromos();
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
     }
 
     public function showDetail($promoId)
@@ -54,8 +66,16 @@ class TablePromoList extends Component
     #[On('trigger-updated-promos')]
     public function loadPromos()
     {
-        $this->promos = PromoCode::orderBy('created_at', 'desc')->get();
-        $this->dispatch('update-promos', promos: $this->promos);
+        $this->promos();
+    }
+
+    #[Computed()]
+    public function promos()
+    {
+        return PromoCode::query()
+            ->when($this->search, fn($query) => $query->where('code', 'like', '%' . $this->search . '%'))
+            ->tap(fn($query) => $this->sortBy ? $query->orderBy($this->sortBy, $this->sortDirection) : $query)
+            ->paginate(10);
     }
     public function render()
     {

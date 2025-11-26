@@ -25,6 +25,10 @@ class Car extends Model
         'description',
     ];
 
+    protected $casts = [
+        'price' => 'integer',
+    ];
+
     public static function boot()
     {
         parent::boot();

@@ -27,8 +27,8 @@ class ModalCreatePromo extends Component
         'code.required' => 'code promo harus diisi',
         'discountPercent.required' => 'persentase discount harus diisi',
         'discountPercent.numeric' => 'persentase discount harus berupa angka',
-        'startDate.required' => 'start date harus diisi',
-        'endDate.required' => 'end date harus diisi',
+        'startDate.required' => 'Waktu mulai harus diisi',
+        'endDate.required' => 'Waktu selesai harus diisi',
         'usageLimit.required' => 'usage limit harus diisi',
         'usageLimit.numeric' => 'usage limit harus berupa angka',
     ];

@@ -31,6 +31,7 @@ class BookingFactory extends Factory
             'car_id' => $car->id,
             'start_date' => $startDate,
             'end_date' => $endDate,
+            'total_days' => $days,
             'total_price' => $totalPrice,
         ];
     }
@@ -49,7 +50,7 @@ class BookingFactory extends Factory
             Payment::factory()->create([
                 'booking_id' => $booking->id,
                 'amount' => $booking->total_price,
-                'status' => fake()->randomElement(['PENDING', 'WAITING_REVIEW', 'SUCCESS', 'REJECTED']),
+                'status' => fake()->randomElement(['PENDING', 'WAITING_REVIEW', 'ACCEPTED', 'FINISHED', 'REJECTED']),
                 'transaction_id' => $initials . '_' . strtoupper(fake()->bothify('??##??##')),
             ]);
         });

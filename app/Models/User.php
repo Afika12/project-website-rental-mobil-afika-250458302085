@@ -62,11 +62,11 @@ class User extends Authenticatable
         return Str::of($this->name)
             ->explode(' ')
             ->take(2)
-            ->map(fn ($word) => Str::substr($word, 0, 1))
+            ->map(fn($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 
-    public function documents(): HasOne
+    public function document(): HasOne
     {
         return $this->hasOne(UserDocument::class);
     }
@@ -81,15 +81,23 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isUser(): bool
+    {
+        return $this->role === 'user';
+    }
+
     public function isVerified(): bool
     {
-        if(isset($this->photo) && isset($this->phone) && $this->documents){
-            if(isset($this->documents->ktp) && isset($this->documents->sim) && isset($this->documents->address)){
-                return true;
-            } else {
-                return false;
-            }
-        }
-        return false;
+        return !empty($this->photo)
+            && !empty($this->phone)
+            && $this->document
+            && !empty($this->document->ktp)
+            && !empty($this->document->sim)
+            && !empty($this->document->address);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Livewire\Dashboard\Pages\Booking\Components;
 use App\Models\Booking;
 use App\Models\Payment;
 use Flux\Flux;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -16,7 +17,7 @@ class ModalChangeStatusPayment extends Component
     public $status;
 
     protected $rules = [
-        'status' => "required|in:PENDING,WAITING_REVIEW,SUCCESS,REJECTED",
+        'status' => "required|in:PENDING,WAITING_REVIEW,ACCEPTED,FINISHED,REJECTED",
     ];
 
     protected $message = [
@@ -44,6 +45,10 @@ class ModalChangeStatusPayment extends Component
 
     public function changeStatusPayment()
     {
+        if (!Auth::user()->isAdmin()) {
+            Flux::toast(variant: 'error', text: 'Anda Tidak Memiliki Akses');
+            abort(403);
+        }
         $this->validate();
         try {
             $payment = Payment::find($this->bookingSelected->payment->id ?? null);

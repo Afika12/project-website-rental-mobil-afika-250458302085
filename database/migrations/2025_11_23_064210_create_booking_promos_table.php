@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('booking_id')->constrained('bookings')->onDelete('cascade');
             $table->foreignId('promo_id')->constrained('promo_codes')->onDelete('cascade');
+            $table->integer('discount_percent');
             $table->integer('discount_amount');
             $table->timestamp('created_at')->nullable();
         });

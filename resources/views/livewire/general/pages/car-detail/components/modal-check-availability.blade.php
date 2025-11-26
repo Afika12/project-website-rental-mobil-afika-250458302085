@@ -5,7 +5,7 @@
             <flux:text class="mt-2">Detail Informasi Mobil</flux:text>
         </div>
         <div class="flex flex-col gap-2 border border-accent rounded-lg p-2 md:p-3 bg-accent/10">
-            <p class="text-xs md:text-sm text-accent">Tanggal yang berwarna biru merupakan tanggal yang sudah terbooking
+            <p class="text-xs md:text-sm text-accent">Tanggal yang berwarna hijau merupakan tanggal yang sudah terbooking
             </p>
         </div>
         @if ($bookedList)

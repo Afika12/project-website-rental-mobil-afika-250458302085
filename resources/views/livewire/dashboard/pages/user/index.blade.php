@@ -66,6 +66,9 @@
                                             <flux:menu.item icon="eye" wire:click="showDetail({{ $user->id }})">
                                                 Detail
                                             </flux:menu.item>
+                                            <flux:menu.item icon="document" href="{{ route('dashboard.user.document', $user->id) }}">
+                                                Document
+                                            </flux:menu.item>
                                             <flux:menu.item variant="danger" icon="trash"
                                                 wire:click="confirmDelete({{ $user->id }})">Hapus</flux:menu.item>
                                         </flux:menu>

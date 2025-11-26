@@ -11,12 +11,36 @@ use Livewire\Component;
 class TableBrandList extends Component
 {
 
-    public $brands;
-    public $brandId;
+    use \Livewire\WithPagination;
 
-    public function mount()
+    public $brandId;
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
+    public $search = '';
+
+    public function sort($column)
     {
-        $this->loadBrands();
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
+    }
+
+    #[On('trigger-updated-brands')]
+    public function reloadBrands()
+    {
+        $this->brands();
+    }
+
+    #[Computed()]
+    public function brands()
+    {
+        return Brand::query()
+            ->when($this->search, fn($query) => $query->where('name', 'like', '%' . $this->search . '%'))
+            ->tap(fn($query) => $this->sortBy ? $query->orderBy($this->sortBy, $this->sortDirection) : $query)
+            ->paginate(10);
     }
 
     public function showDetail($brandId)
@@ -41,7 +65,7 @@ class TableBrandList extends Component
     #[On('delete-confirm-brand')]
     public function delete($idSelected)
     {
-        if(!$idSelected) {
+        if (!$idSelected) {
             Flux::toast(variant: 'error', text: 'Item Tidak Ditemukan');
             return;
         }
@@ -54,12 +78,6 @@ class TableBrandList extends Component
         $this->dispatch('trigger-updated-brands');
     }
 
-    #[On('trigger-updated-brands')]
-    public function loadBrands()
-    {
-        $this->brands = Brand::orderBy('created_at', 'desc')->get();
-        $this->dispatch('update-brands', brands: $this->brands);
-    }
 
     public function render()
     {

@@ -13,6 +13,7 @@ class BookingPromo extends Model
     protected $fillable = [
         'booking_id',
         'promo_id',
+        'discount_percent',
         'discount_amount',
     ];
 

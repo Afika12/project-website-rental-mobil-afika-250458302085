@@ -1,5 +1,4 @@
 <div class="py-10 md:py-16 lg:py-20">
-
     <div class="container mx-auto px-4">
         <div class="flex flex-col gap-4 md:gap-5 lg:gap-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
@@ -90,9 +89,50 @@
                         <h2 class="text-md md:text-xl lg:text-2xl font-semibold">Rp
                             {{ number_format($this->car->price_per_day, 0, ',', '.') }} / Hari</h2>
                     </div>
+                    <flux:accordion variant="reverse" class="border border-neutral-700 rounded-xl p-2">
+                        <flux:accordion.item expanded>
+                            <flux:accordion.heading class="py-2">Mulai Tentukan Tanggal</flux:accordion.heading>
+
+                            <flux:accordion.content transition class="p-2 w-full">
+                                @if ($errorMessageSetBooking)
+                                    <div
+                                        class="flex items-start gap-3 border border-red-400 dark:border-red-600 rounded-xl p-3 md:p-4 bg-red-50 dark:bg-red-900/20 shadow-sm">
+                                        <p class="text-xs md:text-sm text-red-700 dark:text-red-300 leading-relaxed">
+                                            {{ $errorMessageSetBooking }}
+                                        </p>
+                                    </div>
+                                @else
+                                    <div
+                                        class="flex items-start gap-3 border border-sky-400 dark:border-sky-600 rounded-xl p-3 md:p-4 bg-sky-50 dark:bg-sky-900/20 shadow-sm">
+                                        <p class="text-xs md:text-sm text-sky-700 dark:text-sky-300 leading-relaxed">
+                                            Untuk mengecek ketersediaan tanggal, silakan klik tombol
+                                            <span class="font-semibold underline text-sky-900 dark:text-sky-100">
+                                                Lihat Availability
+                                            </span>.
+                                        </p>
+                                    </div>
+                                @endif
+                                <div class="grid md:grid-col-2 gap-3 py-3 w-full">
+                                    <flux:date-picker wire:model.live.debounce="startDate"
+                                        placeholder="Pilih Tanggal Mulai" class="w-full min-w-50" />
+                                    @error('startDate')
+                                        <p class="text-red-500">{{ $message }}</p>
+                                    @enderror
+                                    <flux:date-picker wire:model.live.debounce="endDate"
+                                        placeholder="Pilih Tanggal Akhir" class="w-full min-w-50" />
+                                    @error('endDate')
+                                        <p class="text-red-500">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </flux:accordion.content>
+                        </flux:accordion.item>
+                    </flux:accordion>
                     <div class="grid grid-cols-1 md:grid-cols-2 w-full gap-3">
                         <flux:button variant="outline" wire:click="checkAvailability">Lihat Availability</flux:button>
-                        <flux:button variant="primary">Sewa Sekarang</flux:button>
+                        <flux:button variant="primary" wire:click="rentNow"
+                            :disabled="$errorBooking || empty($startDate) || empty($endDate)">
+                            Sewa Sekarang
+                        </flux:button>
                     </div>
                 </div>
             </div>

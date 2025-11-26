@@ -4,17 +4,28 @@ namespace App\Livewire\Dashboard\Pages\Booking\Components;
 
 use App\Models\Booking;
 use Flux\Flux;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class TableBookingList extends Component
 {
-    public $bookings;
+    use \Livewire\WithPagination;
+
     public $bookingId;
 
-    public function mount()
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
+    public $search = '';
+
+    public function sort($column)
     {
-        $this->loadBookings();
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
     }
 
     public function showDetail($bookingId)
@@ -61,10 +72,60 @@ class TableBookingList extends Component
     #[On('trigger-updated-bookings')]
     public function loadBookings()
     {
-        $this->bookings = Booking::with('car', 'user', 'payment')->orderBy('created_at', 'desc')->get();
-        $this->dispatch('update-bookings', bookings: $this->bookings);
-        // dd($this->bookings);
+        $this->bookings();
     }
+
+    #[Computed()]
+    public function bookings()
+    {
+        return Booking::query()
+            ->with(['car', 'user', 'payment'])
+
+            // 🔍 Pencarian
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->whereHas('car', function ($q) {
+                        $q->where('name', 'like', "%{$this->search}%");
+                    })
+                        ->orWhereHas('user', function ($q) {
+                            $q->where('name', 'like', "%{$this->search}%");
+                        })
+                        ->orWhereHas('payment', function ($q) {
+                            $q->where('status', 'like', "%{$this->search}%");
+                        });
+                });
+            })
+
+            // 🔽 Sorting Relation
+            ->when($this->sortBy === 'user.name', function ($query) {
+                $query->join('users', 'bookings.user_id', '=', 'users.id')
+                    ->select('bookings.*')
+                    ->orderBy('users.name', $this->sortDirection);
+            })
+
+            ->when($this->sortBy === 'car.name', function ($query) {
+                $query->join('cars', 'bookings.car_id', '=', 'cars.id')
+                    ->select('bookings.*')
+                    ->orderBy('cars.name', $this->sortDirection);
+            })
+
+            ->when($this->sortBy === 'payment.status', function ($query) {
+                $query->join('payments', 'bookings.id', '=', 'payments.booking_id')
+                    ->select('bookings.*')
+                    ->orderBy('payments.status', $this->sortDirection);
+            })
+
+            ->when($this->sortBy === 'start_date', function ($query) {
+                $query->orderBy('start_date', $this->sortDirection);
+            })
+
+            ->when($this->sortBy === 'end_date', function ($query) {
+                $query->orderBy('end_date', $this->sortDirection);
+            })
+
+            ->paginate(10);
+    }
+
 
     public function render()
     {

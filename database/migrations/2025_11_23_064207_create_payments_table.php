@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('booking_id')->constrained('bookings')->onDelete('cascade');
+            $table->string('image')->nullable();
             $table->integer('amount');
             $table->enum('status', ['PENDING', 'WAITING_REVIEW', 'ACCEPTED', 'FINISHED', 'REJECTED'])->default('PENDING');
             $table->string('transaction_id', 120);

@@ -30,7 +30,6 @@ class UserFactory extends Factory
             'photo' => fake()->imageUrl(),
             'phone' => fake()->phoneNumber(),
             'role' => fake()->randomElement(['user', 'admin']),
-            'address' => fake()->address(),
         ];
     }
 }
